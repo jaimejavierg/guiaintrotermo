@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Termodinámica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVEMeaPoAbJNdMYGNhLvVJVANUunNmuMLH6ocUOiiHIqQDhtODg=" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0i8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURPl3nxapTCwMSmLKcnSkyA_Zd5i5wLWSF2sCqPfKMxJHIAPcsPrmg" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #111827; } /* gray-900 */
+        .gradient-text { background: -webkit-linear-gradient(45deg, #f97316, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gradient-bg { background: linear-gradient(to right, #f97316, #ef4444); }
+        .gradient-border { border-top: 4px solid; border-image: linear-gradient(to right, #f97316, #ef4444) 1; }
+        .formula-box { background-color: #1f2937; border-left: 4px solid #f97316; padding: 1.25rem; margin: 1.5rem 0; border-radius: 0.5rem; color: #d1d5db; text-align: center; font-size: 1.1em; }
+        .feedback-correct { color: #22c55e; font-weight: 500; }
+        .feedback-incorrect { color: #ef4444; font-weight: 500; }
+        .btn-option { transition: all 0.2s ease; background-color: #374151; }
+        .btn-option:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); background-color: #4b5563; }
+        .btn-correct { background-color: #22c55e !important; border-color: #22c55e !important; color: white !important; }
+        .btn-incorrect { background-color: #ef4444 !important; border-color: #ef4444 !important; color: white !important; }
+        .page { display: none; animation: fadeIn 0.5s; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .progress-bar-container { width: 100%; background-color: #374151; border-radius: 9999px; height: 0.75rem; }
+        .progress-bar { height: 100%; border-radius: 9999px; transition: width 0.4s ease-in-out; }
+        .completion-input { background-color: #374151; border: 2px solid #4b5563; }
+        .completion-input.correct { border-color: #22c55e; }
+        .completion-input.incorrect { border-color: #ef4444; }
+        dt { font-weight: 600; color: #cbd5e1; margin-top: 1rem; }
+        dd { margin-left: 1.5rem; margin-bottom: 0.5rem; color: #9ca3b8; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-300 antialiased">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+
+        <header id="guide-header" class="text-center mb-8 hidden">
+             <h1 class="text-4xl font-bold gradient-text">Guía Interactiva de Termodinámica</h1>
+        </header>
+        <div id="progress-bar-container" class="progress-bar-container shadow-inner mb-8 hidden">
+            <div id="progressBar" class="progress-bar gradient-bg"></div>
+        </div>
+
+        <div id="page-container">
+            <!-- Page 1: Introduction -->
+            <div id="page-1" class="page active">
+                <section class="text-center min-h-[70vh] flex flex-col justify-center">
+                    <h1 class="text-5xl font-bold mb-4 gradient-text">Guía de Termodinámica</h1>
+                    <p class="text-xl text-slate-400 mb-8">Conceptos de calor, temperatura y energía.</p>
+                    <div class="my-12 p-8 bg-gray-800 rounded-lg shadow-2xl border border-gray-700">
+                        <h2 class="text-2xl font-semibold text-white mb-6">Objetivos de Aprendizaje</h2>
+                        <ul class="list-none text-left max-w-lg mx-auto space-y-3 text-lg">
+                            <li class="flex items-center"><svg class="w-6 h-6 mr-3 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Diferenciar entre calor y temperatura.</li>
+                            <li class="flex items-center"><svg class="w-6 h-6 mr-3 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Dominar las escalas de temperatura y sus conversiones.</li>
+                            <li class="flex items-center"><svg class="w-6 h-6 mr-3 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Calcular la dilatación térmica y el calor transferido.</li>
+                            <li class="flex items-center"><svg class="w-6 h-6 mr-3 text-orange-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Entender el calor latente y el equilibrio térmico (calorimetría).</li>
+                        </ul>
+                    </div>
+                    <button onclick="navigate(1)" class="gradient-bg hover:opacity-90 text-white font-bold py-3 px-8 rounded-lg text-lg transition duration-300 transform hover:scale-105">Comenzar Guía</button>
+                </section>
+            </div>
+
+            <!-- Theory Pages -->
+            <div id="page-2" class="page">
+                <section class="bg-gray-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-3xl font-semibold text-white mb-6 border-b border-gray-700 pb-3">1. Temperatura y Equilibrio Térmico</h2>
+                    <div class="space-y-6 text-lg">
+                        <p>La <strong class="text-white">Termodinámica</strong> estudia el calor, la temperatura y la transferencia de energía. Un <strong class="text-white">sistema</strong> es lo que analizamos, y el <strong class="text-white">entorno</strong> es todo lo demás.</p>
+                        <h3 class="text-xl font-semibold text-orange-400 pt-4">Temperatura</h3>
+                        <p>La <strong class="text-white">temperatura</strong> es una medida de la energía cinética promedio de las partículas de un cuerpo. No mide la energía total, sino qué tan "agitadas" están las partículas. A mayor agitación, mayor temperatura.</p>
+                         <dl>
+                            <dt>Escalas de Temperatura:</dt>
+                            <dd><strong>Celsius ($^\circ$C):</strong> $0^\circ\text{C}$ (congelación H₂O), $100^\circ\text{C}$ (ebullición H₂O).</dd>
+                            <dd><strong>Kelvin (K):</strong> Escala absoluta. $0 \text{ K}$ es el cero absoluto (mínima energía posible).</dd>
+                            <dd><strong>Fahrenheit ($^\circ$F):</strong> $32^\circ\text{F}$ (congelación H₂O), $212^\circ\text{F}$ (ebullición H₂O).</dd>
+                         </dl>
+                        <div class="formula-box">$K = {^\circ C} + 273.15$</div>
+                        <div class="formula-box">$^\circ F = \frac{9}{5}(^\circ C) + 32$</div>
+                        <h3 class="text-xl font-semibold text-orange-400 pt-4">Equilibrio Térmico</h3>
+                        <p>Cuando dos cuerpos a diferente temperatura se tocan, el calor fluye <strong class="text-white">del más caliente al más frío</strong>. Este proceso se detiene cuando ambos alcanzan la misma temperatura, un estado conocido como <strong class="text-white">equilibrio térmico</strong>.</p>
+                    </div>
+                </section>
+            </div>
+            
+            <div id="page-3" class="page">
+                <section class="bg-gray-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-3xl font-semibold text-white mb-6 border-b border-gray-700 pb-3">2. Dilatación Térmica</h2>
+                    <p class="text-lg">Cuando un cuerpo se calienta, sus partículas vibran con más energía y ocupan más espacio. Esto causa que el cuerpo se expanda. A este fenómeno se le llama <strong class="text-white">dilatación térmica</strong>.</p>
+                    <p class="mt-2 text-lg">El cambio de tamaño depende del material y del cambio de temperatura, no de la masa.</p>
+                    <h3 class="text-xl font-semibold text-orange-400 pt-4">Dilatación Lineal</h3>
+                    <p class="mt-2 text-lg">Se refiere al cambio en una sola dimensión (longitud). Es la más común en objetos como barras, vigas o rieles.</p>
+                    <div class="formula-box">$\Delta L = \alpha L_0 \Delta T$</div>
+                    <dl class="text-center">
+                        <dd class="!ml-0"><strong class="text-white">$\Delta L$</strong>: Cambio en la longitud (m).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$L_0$</strong>: Longitud inicial (m).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$\alpha$</strong>: Coeficiente de dilatación lineal (depende del material, en $1/^\circ\text{C}$).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$\Delta T$</strong>: Cambio de temperatura ($T_{final} - T_{inicial}$).</dd>
+                    </dl>
+                    <p class="mt-4 text-lg">Las juntas en puentes y los espacios entre rieles de tren existen para permitir esta expansión y evitar que las estructuras se rompan por el calor.</p>
+                </section>
+            </div>
+
+            <div id="page-4" class="page">
+                <section class="bg-gray-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-3xl font-semibold text-white mb-6 border-b border-gray-700 pb-3">3. Calor y Calor Específico</h2>
+                    <p class="text-lg">El <strong class="text-white">calor ($Q$)</strong> es la <strong class="text-white">transferencia de energía</strong> entre dos cuerpos debido a una diferencia de temperatura. El calor no es algo que un cuerpo "tiene", sino algo que "fluye" del más caliente al más frío.</p>
+                    <p class="mt-2 text-lg">Se mide en <strong class="text-white">Joules (J)</strong> o calorías (cal). $1 \text{ cal} \approx 4.186 \text{ J}$.</p>
+                    
+                    <h3 class="text-xl font-semibold text-orange-400 pt-4">Calor Específico ($c$)</h3>
+                    <p class="mt-2 text-lg">Es una propiedad de cada sustancia que indica cuánto calor se necesita para elevar la temperatura de 1 kg de esa sustancia en $1^\circ\text{C}$.</p>
+                    <ul class="list-disc list-inside ml-4 text-slate-400">
+                        <li>Un calor específico <strong class="text-white">alto</strong> (como el agua) significa que tarda mucho en calentarse y enfriarse.</li>
+                        <li>Un calor específico <strong class="text-white">bajo</strong> (como los metales) significa que se calienta y enfría muy rápido.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-orange-400 pt-4">Calor Sensible</h3>
+                    <p class="mt-2 text-lg">Es el calor que se transfiere y que provoca un cambio de temperatura, pero sin cambiar el estado (sólido, líquido, gas) de la sustancia.</p>
+                    <div class="formula-box">$Q = m c \Delta T$</div>
+                    <dl class="text-center">
+                        <dd class="!ml-0"><strong class="text-white">$Q$</strong>: Calor transferido (J).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$m$</strong>: Masa (kg).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$c$</strong>: Calor específico (J/kg·°C).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$\Delta T$</strong>: Cambio de temperatura ($T_{final} - T_{inicial}$).</dd>
+                    </dl>
+                </section>
+            </div>
+            
+            <div id="page-5" class="page">
+                <section class="bg-gray-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-3xl font-semibold text-white mb-6 border-b border-gray-700 pb-3">4. Calorimetría y Equilibrio Térmico</h2>
+                    <p class="text-lg">La <strong class="text-white">calorimetría</strong> estudia la transferencia de calor. Se basa en el principio de conservación de la energía, asumiendo un sistema aislado (como un termo o "calorímetro").</p>
+                    <p class="mt-2 text-lg">El principio fundamental establece que, en un sistema aislado, la suma de todos los calores transferidos es cero. En el caso de dos cuerpos, esto significa que el calor perdido por el cuerpo caliente es absorbido por el cuerpo frío.</p>
+                    <div class="formula-box">$Q_{ganado} + Q_{perdido} = 0 \quad \text{o} \quad Q_{ganado} = -Q_{perdido}$</div>
+                    <p class="mt-2 text-lg">Usando la fórmula del calor sensible, si mezclamos dos sustancias 1 (caliente) y 2 (fría), ambas llegarán a una misma $T_{final}$:</p>
+                    <div class="formula-box">$m_1 c_1 (T_{final} - T_{1, inicial}) + m_2 c_2 (T_{final} - T_{2, inicial}) = 0$</div>
+                    <p class="mt-2 text-lg">Nota: No es necesario preocuparse por los signos. Si un cuerpo se enfría, $T_{final} < T_{inicial}$, y su término $Q$ será negativo (calor perdido) automáticamente. Si se calienta, su término $Q$ será positivo (calor ganado).</p>
+                </section>
+            </div>
+
+            <div id="page-6" class="page">
+                 <section class="bg-gray-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-3xl font-semibold text-white mb-6 border-b border-slate-700 pb-3">5. Cambios de Fase y Calor Latente</h2>
+                    <p class="text-lg">A veces, al transferir calor a una sustancia, su temperatura no cambia. En lugar de aumentar la vibración de las partículas, la energía se utiliza para <strong class="text-white">romper los enlaces</strong> que mantienen unidas a las partículas, provocando un <strong class="text-white">cambio de fase</strong> (ej. de sólido a líquido).</p>
+                    <dl>
+                        <dt>Calor Sensible:</dt> <dd>El calor que cambia la temperatura. $Q = mc\Delta T$.</dd>
+                        <dt>Calor Latente ($L$):</dt> <dd>El calor que cambia el estado físico a temperatura constante. $Q = mL$.</dd>
+                    </dl>
+                    <div class="formula-box">$Q = m L$</div>
+                    <dl class="text-center">
+                        <dd class="!ml-0"><strong class="text-white">$Q$</strong>: Calor transferido (J).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$m$</strong>: Masa (kg).</dd>
+                        <dd class="!ml-0"><strong class="text-white">$L$</strong>: Calor latente (J/kg).</dd>
+                    </dl>
+                    <h3 class="text-xl font-semibold text-orange-400 pt-4">Tipos de Calor Latente</h3>
+                    <ul class="list-disc list-inside ml-4 text-slate-400">
+                        <li><strong class="text-white">Calor Latente de Fusión ($L_f$):</strong> Energía necesaria para pasar de sólido a líquido.</li>
+                        <li><strong class="text-white">Calor Latente de Vaporización ($L_v$):</strong> Energía necesaria para pasar de líquido a gas. Es mucho mayor que el de fusión.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Activities and Problems -->
+            <div id="page-7" class="page">
+                <section class="bg-slate-800 rounded-lg p-8 shadow-lg gradient-border">
+                     <h2 class="text-2xl font-semibold text-white mb-4">Actividad: Completar Frases</h2>
+                    <p class="mb-4 text-sm text-slate-400"><strong>Banco:</strong> calor, movimiento, equilibrio, calor, masa, constante, líquido, gas, ganado, espacio.</p>
+                    <div id="completion-container" class="space-y-4">
+                        <div class="flex items-center gap-2 flex-wrap">1. La energía que se transfiere por diferencia de temperatura se llama <input id="c1" data-answer="calor" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">2. La temperatura está relacionada con el <input id="c2" data-answer="movimiento" class="completion-input p-1 rounded w-32 text-center"> de las partículas.</div>
+                        <div class="flex items-center gap-2 flex-wrap">3. Cuando dos cuerpos alcanzan la misma temperatura, están en <input id="c3" data-answer="equilibrio" class="completion-input p-1 rounded w-32 text-center"> térmico.</div>
+                        <div class="flex items-center gap-2 flex-wrap">4. El <input id="c4" data-answer="calor" class="completion-input p-1 rounded w-32 text-center"> específico es una propiedad de cada sustancia.</div>
+                        <div class="flex items-center gap-2 flex-wrap">5. En $Q=mc\Delta T$, $m$ es la <input id="c5" data-answer="masa" class="completion-input p-1 rounded w-32 text-center"> y $c$ el calor específico.</div>
+                        <div class="flex items-center gap-2 flex-wrap">6. Durante un cambio de fase, la temperatura permanece <input id="c6" data-answer="constante" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">7. El calor latente de fusión permite pasar de sólido a <input id="c7" data-answer="líquido" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">8. El calor latente de vaporización permite pasar de líquido a <input id="c8" data-answer="gas" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">9. En un calorímetro, el calor perdido es igual al calor <input id="c9" data-answer="ganado" class="completion-input p-1 rounded w-32 text-center">.</div>
+                        <div class="flex items-center gap-2 flex-wrap">10. La dilatación ocurre porque las partículas ocupan más <input id="c10" data-answer="espacio" class="completion-input p-1 rounded w-32 text-center">.</div>
+                    </div>
+                    <button onclick="checkCompletion()" class="mt-6 gradient-bg hover:opacity-90 text-white py-2 px-4 rounded">Verificar Respuestas</button>
+                    <p id="completion-feedback" class="mt-4 h-6 font-medium"></p>
+                </section>
+            </div>
+            
+            <div id="page-8" class="page">
+                 <section class="bg-slate-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Problemas Interactivos (1/2)</h2>
+                    <div class="space-y-6">
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">1. El calor siempre fluye espontáneamente:</p><div id="p1-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p1', this, 'p1-exp')">Del cuerpo más frío al más caliente</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p1', this, 'p1-exp')" data-correct="true">Del cuerpo más caliente al más frío</button></div><div id="p1-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>El calor es una transferencia de energía que ocurre naturalmente desde un objeto con mayor temperatura (mayor energía cinética promedio de partículas) a uno con menor temperatura.</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">2. El cero absoluto ($0$ K) corresponde a:</p><div id="p2-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p2', this, 'p2-exp')">$0^\circ\text{C}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p2', this, 'p2-exp')" data-correct="true">$-273.15^\circ\text{C}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p2', this, 'p2-exp')">$32^\circ\text{F}$</button></div><div id="p2-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>La escala Kelvin se basa en el cero absoluto. La relación es $K = {^\circ C} + 273.15$, por lo tanto $0 \text{ K} = {^\circ C} + 273.15$, lo que da ${^\circ C} = -273.15$.</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">3. Si una sustancia tiene un calor específico alto (como el agua), esto significa que:</p><div id="p3-options" class="grid grid-cols-1 gap-3"><button class="btn-option text-white p-3 rounded-lg text-left" onclick="checkProblemAnswer('p3', this, 'p3-exp')">Se calienta muy rápidamente.</button><button class="btn-option text-white p-3 rounded-lg text-left" onclick="checkProblemAnswer('p3', this, 'p3-exp')" data-correct="true">Requiere mucha energía para subir su temperatura.</button></div><div id="p3-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>$c$ es la energía necesaria para calentar 1 kg en $1^\circ\text{C}$. Un $c$ alto significa que se necesita mucha energía (mucho calor) para lograr un pequeño cambio de temperatura.</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">4. ¿Cuánto calor se necesita para calentar 0.6 kg de agua desde $18^\circ\text{C}$ hasta $75^\circ\text{C}$? ($c_{agua} = 4186 \text{ J/kg}^\circ\text{C}$)</p><div id="p4-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p4', this, 'p4-exp')" data-correct="true">$143,161 \text{ J}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p4', this, 'p4-exp')">$188,370 \text{ J}$</button></div><div id="p4-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>1. $Q = mc\Delta T$.</p><p>2. $\Delta T = T_f - T_i = 75^\circ\text{C} - 18^\circ\text{C} = 57^\circ\text{C}$.</p><p>3. $Q = (0.6 \text{ kg})(4186 \text{ J/kg}^\circ\text{C})(57^\circ\text{C}) = 143,161.2 \text{ J}$.</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">5. Una varilla de hierro ($\alpha = 1.2 \times 10^{-5} /^\circ\text{C}$) mide $1.20 \text{ m}$ a $15^\circ\text{C}$. ¿Cuánto se alarga si se calienta a $95^\circ\text{C}$?</p><div id="p5-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p5', this, 'p5-exp')">$0.001368 \text{ m}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p5', this, 'p5-exp')" data-correct="true">$0.001152 \text{ m}$</button></div><div id="p5-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>1. $\Delta L = \alpha L_0 \Delta T$.</p><p>2. $\Delta T = T_f - T_i = 95^\circ\text{C} - 15^\circ\text{C} = 80^\circ\text{C}$.</p><p>3. $\Delta L = (1.2 \times 10^{-5})(1.20 \text{ m})(80) = 0.001152 \text{ m (o 1.152 mm)}$.</p></div></div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="page-9" class="page">
+                 <section class="bg-slate-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Problemas Interactivos (2/2)</h2>
+                    <div class="space-y-6">
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">6. El calor latente se diferencia del calor sensible en que:</p><div id="p6-options" class="grid grid-cols-1 gap-3"><button class="btn-option text-white p-3 rounded-lg text-left" onclick="checkProblemAnswer('p6', this, 'p6-exp')">El calor latente es más frío.</button><button class="btn-option text-white p-3 rounded-lg text-left" onclick="checkProblemAnswer('p6', this, 'p6-exp')" data-correct="true">El calor latente cambia el estado físico sin cambiar la temperatura.</button><button class="btn-option text-white p-3 rounded-lg text-left" onclick="checkProblemAnswer('p6', this, 'p6-exp')">El calor latente cambia la temperatura sin cambiar el estado.</button></div><div id="p6-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>El calor sensible cambia la temperatura ($Q=mc\Delta T$), mientras que el calor latente se usa para romper enlaces y cambiar de estado ($Q=mL$) a temperatura constante.</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">7. Durante la fusión del hielo a $0^\circ\text{C}$, la temperatura del sistema:</p><div id="p7-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p7', this, 'p7-exp')">Aumenta</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p7', this, 'p7-exp')" data-correct="true">Permanece constante</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p7', this, 'p7-exp')">Disminuye</button></div><div id="p7-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>Durante cualquier cambio de fase (como la fusión), la energía añadida (calor latente) se usa para romper la estructura cristalina del hielo, no para aumentar la energía cinética de las partículas, por lo que la temperatura no cambia hasta que todo el hielo se haya derretido.</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">8. ¿Cuánta energía se requiere para derretir 3.5 kg de hielo a $0^\circ\text{C}$? ($L_f \text{ del agua} = 334,000 \text{ J/kg}$)</p><div id="p8-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p8', this, 'p8-exp')">$95,428 \text{ J}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p8', this, 'p8-exp')" data-correct="true">$1,169,000 \text{ J}$</button></div><div id="p8-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>1. Se usa la fórmula de calor latente: $Q = mL_f$.</p><p>2. $Q = (3.5 \text{ kg}) \cdot (334,000 \text{ J/kg}) = 1,169,000 \text{ J}$ (o $1.169 \text{ MJ}$).</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">9. ¿Cuánta energía se necesita para vaporizar 1.1 kg de agua a $100^\circ\text{C}$? ($L_v \text{ del agua} = 2,260,000 \text{ J/kg}$)</p><div id="p9-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p9', this, 'p9-exp')">$2,054,545 \text{ J}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p9', this, 'p9-exp')" data-correct="true">$2,486,000 \text{ J}$</button></div><div id="p9-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>1. Se usa la fórmula de calor latente: $Q = mL_v$.</p><p>2. $Q = (1.1 \text{ kg}) \cdot (2,260,000 \text{ J/kg}) = 2,486,000 \text{ J}$ (o $2.486 \text{ MJ}$).</p></div></div>
+                        <div class="p-4 border border-slate-700 rounded-lg"><p class="font-medium text-white mb-3">10. Se mezclan 250 g de agua a $82^\circ\text{C}$ con 600 g de agua a $24^\circ\text{C}$. ¿Cuál es la temperatura final de equilibrio?</p><div id="p10-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p10', this, 'p10-exp')">$53.0^\circ\text{C}$</button><button class="btn-option text-white p-3 rounded-lg" onclick="checkProblemAnswer('p10', this, 'p10-exp')" data-correct="true">$\approx 41.1^\circ\text{C}$</button></div><div id="p10-exp" class="hidden mt-4 p-4 bg-gray-900/50 rounded-lg"><h4 class="font-semibold text-orange-400">Explicación:</h4><p>1. $Q_{ganado} + Q_{perdido} = 0 \implies m_1c_1(T_f - T_1) + m_2c_2(T_f - T_2) = 0$.</p><p>2. Como ambas son agua, $c$ se cancela. Convertimos gramos a kg: $0.25(T_f - 82) + 0.60(T_f - 24) = 0$.</p><p>3. $0.25T_f - 20.5 + 0.6T_f - 14.4 = 0$.</p><p>4. $0.85T_f = 34.9 \implies T_f = 34.9 / 0.85 \approx 41.06^\circ\text{C}$.</p></div></div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="page-10" class="page">
+                <section class="bg-slate-800 rounded-lg p-8 shadow-lg gradient-border">
+                    <h2 class="text-2xl font-semibold text-white mb-4">Conclusiones</h2>
+                    <p class="mb-4">Has llegado al final de la guía. Repasemos los puntos clave:</p>
+                    <ul class="list-disc list-inside space-y-2 text-orange-300">
+                        <li><strong class="text-white">Calor y Temperatura</strong> no son lo mismo: la temperatura mide la agitación de las partículas, el calor es la energía transferida.</li>
+                        <li><strong class="text-white">Dilatación Térmica:</strong> Los materiales se expanden al calentarse ($ \Delta L = \alpha L_0 \Delta T $).</li>
+                        <li><strong class="text-white">Calorimetría:</strong> $Q_{ganado} = -Q_{perdido}$. La energía no se crea ni se destruye, solo se transfiere.</li>
+                        <li><strong class="text-white">Calor Latente:</strong> Durante un cambio de fase ($Q=mL$), la temperatura <strong class="text-white">no cambia</strong>.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div id="guide-navigation" class="mt-8 flex justify-between hidden">
+            <button id="prevBtn" onclick="navigate(-1)" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-4 rounded-lg">Anterior</button>
+            <button id="nextBtn" onclick="navigate(1)" class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-4 rounded-lg">Siguiente</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 10;
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            const progressBar = document.getElementById("progressBar");
+            const prevBtn = document.getElementById("prevBtn");
+            const nextBtn = document.getElementById("nextBtn");
+            const progressBarContainer = document.getElementById('progress-bar-container');
+            const navigationContainer = document.getElementById('guide-navigation');
+            const header = document.getElementById('guide-header');
+
+            window.showPage = function(pageNumber) {
+                document.querySelectorAll(".page").forEach(page => page.classList.remove('active'));
+                const newPage = document.getElementById(`page-${pageNumber}`);
+                if (newPage) newPage.classList.add('active');
+
+                if (pageNumber === 1) {
+                    if (header) header.classList.add('hidden');
+                    if (progressBarContainer) progressBarContainer.classList.add('hidden');
+                    if (navigationContainer) navigationContainer.classList.add('hidden');
+                } else {
+                    if (header) header.classList.remove('hidden');
+                    if (progressBarContainer) progressBarContainer.classList.remove('hidden');
+                    if (navigationContainer) navigationContainer.classList.remove('hidden');
+                    
+                    if (progressBar) progressBar.style.width = `${((pageNumber - 1) / (totalPages - 1)) * 100}%`;
+                    if (prevBtn) prevBtn.style.display = pageNumber === 2 ? "none" : "inline-block";
+                    if (nextBtn) nextBtn.textContent = pageNumber === totalPages ? "Reiniciar" : "Siguiente";
+                }
+                
+                renderMathInElement(document.body, {
+                    delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false} ],
+                    throwOnError: false
+                });
+            }
+
+            window.navigate = function(direction) {
+                const newPage = currentPage + direction;
+                if (direction === 1 && currentPage === totalPages) {
+                    currentPage = 1;
+                } else if (newPage >= 1 && newPage <= totalPages) {
+                    currentPage = newPage;
+                }
+                window.scrollTo(0, 0);
+                showPage(currentPage);
+            }
+
+            showPage(currentPage);
+        });
+        
+        function checkProblemAnswer(pId, btn, explanationId) {
+            const opts = document.getElementById(`${pId}-options`);
+            const explanation = document.getElementById(explanationId);
+            if (opts.dataset.answered) return;
+            
+            opts.dataset.answered = 'true';
+            Array.from(opts.getElementsByTagName('button')).forEach(b => b.disabled = true);
+
+            if (btn.hasAttribute('data-correct')) {
+                btn.classList.add('btn-correct');
+            } else {
+                btn.classList.add('btn-incorrect');
+                const correctBtn = opts.querySelector('[data-correct="true"]');
+                if (correctBtn) correctBtn.classList.add('btn-correct');
+            }
+            
+            if (explanation) {
+                explanation.classList.remove('hidden');
+                 renderMathInElement(explanation, {
+                    delimiters: [ {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false} ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function checkCompletion() {
+            const inputs = document.querySelectorAll('#completion-container input');
+            let correctCount = 0;
+            inputs.forEach(input => {
+                const isCorrect = input.value.trim().toLowerCase() === input.dataset.answer.toLowerCase();
+                input.classList.toggle('correct', isCorrect);
+                input.classList.toggle('incorrect', !isCorrect);
+                if (isCorrect) correctCount++;
+            });
+            const feedback = document.getElementById('completion-feedback');
+            feedback.textContent = `Tienes ${correctCount} de ${inputs.length} respuestas correctas.`;
+            feedback.className = correctCount === inputs.length ? 'feedback-correct' : 'feedback-incorrect';
+        }
+    </script>
+</body>
+</html>
